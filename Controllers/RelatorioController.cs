@@ -221,10 +221,10 @@ namespace HeavyCode.Api.Controllers
 
         // 8a. Fire and Forget — retorna 202 imediatamente; cliente não aguarda o resultado
         [HttpGet("FireAndForget")]
-        public ActionResult<object> FireAndForget(int id)
+        public ActionResult<object> FireAndForget(int relatorioId)
         {
-            var jobId = _jobStore.Criar(id);
-            _fireAndForgetQueue.Enqueue(jobId, id);
+            Guid jobId = _jobStore.Criar(relatorioId);
+            _fireAndForgetQueue.Enqueue(jobId, relatorioId);
 
             Console.WriteLine($"[FireAndForget] Job {jobId} enfileirado — respondendo 202 imediatamente.");
 
@@ -235,7 +235,7 @@ namespace HeavyCode.Api.Controllers
         [HttpGet("Job/{jobId}")]
         public ActionResult<JobResult> ConsultarJob(Guid jobId)
         {
-            var job = _jobStore.Obter(jobId);
+            JobResult? job = _jobStore.Obter(jobId);
             if (job is null)
                 return NotFound($"Job {jobId} não encontrado.");
 

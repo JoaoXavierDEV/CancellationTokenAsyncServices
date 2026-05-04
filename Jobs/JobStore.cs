@@ -48,5 +48,13 @@ namespace HeavyCode.Api.Jobs
                 job.ConcluidoEm = DateTime.UtcNow;
             }
         }
+
+        public void AdicionarLog(Guid jobId, string mensagem)
+        {
+            if (_jobs.TryGetValue(jobId, out var job))
+            {
+                job.AdicionarLog(mensagem);
+            }
+        }
     }
 }

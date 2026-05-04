@@ -30,6 +30,8 @@ namespace HeavyCode.Api.BackgroundServices
 
                 _jobStore.AtualizarStatus(jobId, JobStatus.Processando);
 
+                _jobStore.AdicionarLog(jobId, "Iniciando processamento do job.");
+
                 try
                 {
                     Console.WriteLine($"[FireAndForget] Processando job {jobId}...");
@@ -42,16 +44,19 @@ namespace HeavyCode.Api.BackgroundServices
                     var relatorio = await repository.ObterRelatorio(relatorioId, stoppingToken);
 
                     _jobStore.Concluir(jobId, relatorio);
+                    _jobStore.AdicionarLog(jobId, "Job concluído com sucesso.");
                     Console.WriteLine($"[FireAndForget] Job {jobId} concluído.");
                 }
                 catch (OperationCanceledException)
                 {
                     _jobStore.Falhar(jobId, "Aplicação encerrando.");
+                    _jobStore.AdicionarLog(jobId, "Job cancelado — aplicação encerrando.");
                     Console.WriteLine($"[FireAndForget] Job {jobId} cancelado — app encerrando.");
                 }
                 catch (Exception ex)
                 {
                     _jobStore.Falhar(jobId, ex.Message);
+                    _jobStore.AdicionarLog(jobId, $"Job falhou: {ex.Message}");
                     Console.WriteLine($"[FireAndForget] Job {jobId} falhou: {ex.Message}");
                 }
             }

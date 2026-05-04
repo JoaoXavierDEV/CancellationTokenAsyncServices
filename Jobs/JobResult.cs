@@ -1,3 +1,4 @@
+using System.Text;
 using HeavyCode.Api.Models;
 
 namespace HeavyCode.Api.Jobs
@@ -13,5 +14,12 @@ namespace HeavyCode.Api.Jobs
         public string? Erro { get; set; }
         public DateTime CriadoEm { get; set; }
         public DateTime? ConcluidoEm { get; set; }
+        public string? Log { get; private set; } = string.Empty;
+
+        public void AdicionarLog(string mensagem)
+        {
+            var timestamp = DateTime.UtcNow.ToString("o");
+            Log += $"[{timestamp}] {mensagem}\n";
+        }
     }
 }
